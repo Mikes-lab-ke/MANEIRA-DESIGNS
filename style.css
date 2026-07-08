@@ -1,0 +1,903 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    color: #2F4F4F;
+    background-color: #F5F5F5;
+    font-weight: 400;
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #F5F5F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #E8D4C0;
+    border-top: 5px solid #8B4513;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #2F4F4F 0%, #3D5A5A 100%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ecf0f1;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #3498db;
+}
+
+/* Hero Section */
+.hero {
+    /* Replace the URL below with your own image file if you want to use a local asset (e.g., "hero-bg.jpg") */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/jpeg;base64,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') center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    margin-top: 70px; /* Account for fixed header */
+}
+
+.hero h2 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: #fff;
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+/* Sections */
+section {
+    padding: 5rem 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 3.2rem;
+    margin-bottom: 2rem;
+    color: #2F4F4F;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: 'Playfair Display', serif;
+}
+
+.section-intro {
+    text-align: center;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: #555;
+    font-weight: 400;
+}
+
+/* About */
+.about {
+    background-color: #fff;
+}
+
+.about p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* Portfolio */
+.portfolio {
+    background-color: #F5F5F5;
+}
+
+.portfolio-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.portfolio-intro h3 {
+    font-size: 2rem;
+    color: #2F4F4F;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.portfolio-intro p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Before/After Section */
+.before-after-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.before-after-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.comparison-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #000;
+}
+
+.image-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-wrapper.before {
+    left: 0;
+    top: 0;
+}
+
+.image-wrapper.after {
+    right: 0;
+    top: 0;
+    width: 50%;
+    clip-path: inset(0 0 0 50%);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-wrapper .label {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(139, 69, 19, 0.9);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.image-wrapper.after .label {
+    left: auto;
+    right: 1rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.gallery-item {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.gallery-item h3 {
+    padding: 1rem;
+    text-align: center;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Services */
+.services {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+}
+
+.service-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.service {
+    text-align: center;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F8F8 100%);
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid #F0E6D8;
+    flex: 1 1 300px;
+    max-width: 380px;
+    position: relative;
+    overflow: hidden;
+}
+
+.service::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(160, 82, 45, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.service:hover::before {
+    left: 100%;
+}
+
+.service:hover {
+    box-shadow: 0 15px 35px rgba(139, 69, 19, 0.2);
+    border-color: #8B4513;
+    transform: translateY(-8px);
+}
+
+.service h3 {
+    margin-bottom: 1.5rem;
+    color: #2F4F4F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    font-family: 'Playfair Display', serif;
+}
+
+.service p {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    color: #666;
+}
+
+.service-icon {
+    font-size: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #8B4513;
+}
+
+.service details {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #E8D4C0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    max-height: 0;
+}
+
+.service details[open] {
+    max-height: 600px;
+}
+
+.service summary {
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    outline: none;
+    padding: 0.8rem 1.2rem;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: #fff;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    margin: -1.5rem -1.5rem 1rem -1.5rem;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+.service summary:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    transform: scale(1.03);
+    box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+}
+
+.service summary::-webkit-details-marker {
+    display: none;
+}
+
+.service summary:after {
+    content: " ▼";
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    display: inline-block;
+    margin-left: 0.5rem;
+}
+
+.service details[open] summary:after {
+    transform: rotate(180deg);
+}
+
+.service details ul {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+    text-align: left;
+    line-height: 1.8;
+    color: #495057;
+}
+
+.service details ul li {
+    margin-bottom: 0.75rem;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.service details ul li:before {
+    content: "✓";
+    color: #8B4513;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.service ul {
+    list-style: disc inside;
+    margin-top: 1rem;
+    text-align: left;
+    color: #444;
+    line-height: 1.6;
+}
+
+.service ul li {
+    margin-bottom: 0.5rem;
+}
+
+
+/* Gallery Item Styles */
+
+/* Blog Section */
+.blog {
+    background: linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 100%);
+}
+
+.blog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.blog-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(139, 69, 19, 0.15);
+}
+
+.blog-image {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-image {
+    transform: scale(1.05);
+}
+
+.blog-card h3 {
+    font-size: 1.4rem;
+    color: #2F4F4F;
+    margin: 1.5rem 1.5rem 0.5rem;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+}
+
+.blog-card .published {
+    font-size: 0.9rem;
+    color: #999;
+    margin: 0 1.5rem;
+    font-style: italic;
+}
+
+.blog-card p {
+    padding: 0 1.5rem;
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.blog-card .read-more {
+    display: inline-block;
+    margin: 1rem 1.5rem;
+    color: #8B4513;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+    margin-top: auto;
+}
+
+.blog-card .read-more:hover {
+    color: #A0522D;
+}
+
+
+/* Testimonials */
+.testimonials {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+}
+
+.testimonial-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 4px solid #8B4513;
+}
+
+.testimonial:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(139, 69, 19, 0.15);
+}
+
+.testimonial blockquote {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: #555;
+    position: relative;
+}
+
+.testimonial blockquote:before {
+    content: '"';
+    font-size: 3rem;
+    color: #8B4513;
+    position: absolute;
+    top: -15px;
+    left: -20px;
+    opacity: 0.5;
+}
+
+.testimonial cite {
+    font-weight: 600;
+    color: #2F4F4F;
+    font-size: 0.95rem;
+    font-style: normal;
+}
+
+/* Contact */
+.contact {
+    background: linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 100%);
+}
+
+.contact p {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.contact form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact input,
+.contact textarea {
+    padding: 1rem;
+    border: 2px solid #E8D4C0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    outline: none;
+    border-color: #8B4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.contact textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+/* Footer */
+footer {
+    background: #2F4F4F;
+    color: #E8D4C0;
+    padding: 4rem 0 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-section p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #D2D2D2;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-section a {
+    color: #E8D4C0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: #A0522D;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(160, 82, 45, 0.3);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover {
+    background: #A0522D;
+    transform: translateY(-3px);
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.newsletter-form button {
+    padding: 0.6rem 1.2rem;
+    background: #A0522D;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #8B4513;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(160, 82, 45, 0.3);
+}
+
+.footer-bottom p {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.footer-links a {
+    margin: 0 0.5rem;
+    color: #E8D4C0;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #A0522D;
+}
+
+/* Gallery Item Styles */
+.gallery-item {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(139, 69, 19, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item h3 {
+    padding: 1.2rem;
+    text-align: center;
+    color: #2F4F4F;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+
+/* About */
+.about {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+}
+
+.about p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-weight: 400;
+    color: #666;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 0.5rem 0;
+    }
+
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    section h2 {
+        font-size: 2rem;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .service-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .service {
+        width: 100%;
+        max-width: none;
+    }
+
+    .before-after-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        margin-top: 100px;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
